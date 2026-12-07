@@ -32,7 +32,7 @@ const priceCategories = [
       { name: "* Jelly masker", duration: "", price: "€62,50" },
       { name: "* Peel-off masker", duration: "", price: "€65" },
       { name: "* Peeling met glow", duration: "(met 1x serum naar behoefte en extra masker)", price: "€80" },
-      { name: "* Met onzuiverheden verwijderen", duration: "", price: "€85" },
+      { name: "* Diepte reiniging (onzuiverheden verwijderen)", duration: "", price: "€85" },
     ],
   },
   {
