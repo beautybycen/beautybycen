@@ -28,7 +28,7 @@ const treatments = [
     category: "Basisbehandelingen",
     items: [
       { name: "Basisbehandeling", desc: "Grondige reiniging, peeling en hydratatie voor een stralende huid.", duration: "60 min" },
-      { name: "Diepte Reiniging", desc: "Intensieve behandeling voor verstopte poriën en onzuiverheden.", duration: "75 min" },
+      { name: "Diepte Reiniging (onzuiverheden verwijderen)", desc: "Intensieve behandeling voor verstopte poriën en onzuiverheden.", duration: "75 min" },
       { name: "Hydraterende Behandeling", desc: "Intensieve vochtinbreng voor een droge of gedehydrateerde huid.", duration: "60 min" },
       { name: "Jelly Masker", desc: "Afgestemd op de behoeften van uw huid. Een verzorgend jellymasker afgestemd op uw persoonlijke huidtype en huidconditie.", duration: "60 min" },
       { name: "Peel-off Masker", desc: "Afgestemd op de behoeften van uw huid. Een reinigend peel-off masker afgestemd op uw persoonlijke huidtype en huidconditie.", duration: "60 min" },
@@ -261,7 +261,7 @@ export default function Behandelingen() {
                           (item.name === "Jelly Masker" && jellyOpen) ||
                           (item.name === "Acne Behandeling" && acneOpen) ||
                           (item.name === "Peel-off Masker" && peelOffOpen) ||
-                          (item.name === "Diepte Reiniging" && diepeReinigingOpen) ||
+                          (item.name.startsWith("Diepte Reiniging") && diepeReinigingOpen) ||
                           (item.name.toLowerCase().includes("anti-aging") && antiAgingOpen) ||
                           (item.name.includes("Observ") && observOpen) ||
                           (item.name.toLowerCase().includes("skin active") && skinActiveOpen) ||
@@ -412,8 +412,8 @@ export default function Behandelingen() {
                           </div>
                         )}
 
-                        {/* Uitleg button for Diepe Reiniging */}
-                        {item.name === "Diepte Reiniging" && (
+                        {/* Uitleg button for Diepte Reiniging */}
+                        {item.name.startsWith("Diepte Reiniging") && (
                           <div className="mt-4 pt-3 border-t border-[oklch(0.94_0.015_75)]">
                             <button
                               type="button"
@@ -455,17 +455,17 @@ export default function Behandelingen() {
                                       Diepte Reiniging
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
-                                      Reinigt de poriën intensief en zuivert de huid dieper.
+                                      Reinigt de poriën <strong className="font-bold text-[oklch(0.22_0.04_50)]">intensief</strong> en zuivert de huid dieper.
                                     </p>
                                   </div>
 
                                   {/* Peeling of lysing & Stomen */}
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
-                                      Peeling of lysing &amp; stomen met de vapozone
+                                      Peeling (8%) of lysing &amp; stomen met de vapozone
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
-                                      Verwijdert dode huidcellen en laat de huid fris en glad aanvoelen.
+                                      Een peeling van 8% of lysing verwijdert dode huidcellen en laat de huid fris en glad aanvoelen.
                                     </p>
                                   </div>
 
