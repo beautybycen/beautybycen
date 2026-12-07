@@ -28,7 +28,7 @@ const priceCategories = [
     category: "Gezichtsbehandelingen",
     items: [
       { name: "Basisbehandeling", duration: "", price: "€50" },
-      { name: "* Met masker", duration: "", price: "€60" },
+      { name: "* Met extra masker", duration: "", price: "€60" },
       { name: "* Jelly masker", duration: "", price: "€62,50" },
       { name: "* Peel-off masker", duration: "", price: "€65" },
       { name: "* Peeling met glow", duration: "(met 1x serum naar behoefte en extra masker)", price: "€80" },
