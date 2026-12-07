@@ -1721,8 +1721,45 @@ export default function Behandelingen() {
                                   De behandeling bevat verschillende stappen en gespecialiseerde opzetstukken om de huid diep te reinigen, te hydrateren en grove poriën zichtbaar kleiner en verfijnder te maken:
                                 </p>
 
+                                {/* Overzicht Silver, Gold & Platinum */}
+                                <div className="space-y-2">
+                                  <p className="font-body text-xs font-bold uppercase tracking-wider text-[oklch(0.55_0.06_45)]">
+                                    Kies uw behandeling:
+                                  </p>
+
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-0.5">
+                                    <h5 className="font-body text-xs text-[oklch(0.22_0.04_50)]">
+                                      <strong className="font-bold text-[oklch(0.18_0.04_50)]">Silver</strong> Behandeling
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.45_0.04_50)] leading-relaxed">
+                                      De Peeling met Glow behandeling aangevuld met de zuigkop, schraper en warme kop.
+                                    </p>
+                                  </div>
+
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-0.5">
+                                    <h5 className="font-body text-xs text-[oklch(0.22_0.04_50)]">
+                                      <strong className="font-bold text-[oklch(0.18_0.04_50)]">Gold</strong> Behandeling
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.45_0.04_50)] leading-relaxed">
+                                      De Peeling met Glow behandeling aangevuld met de zuigkop, schraper, warme kop en koude kop.
+                                    </p>
+                                  </div>
+
+                                  <div className="bg-[oklch(0.97_0.015_75)] rounded-xl p-3 border border-[oklch(0.88_0.03_50)] space-y-0.5">
+                                    <h5 className="font-body text-xs text-[oklch(0.22_0.04_50)]">
+                                      <strong className="font-bold text-[oklch(0.18_0.04_50)]">Platinum</strong> Behandeling
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.40_0.04_50)] leading-relaxed">
+                                      De Peel-off behandeling aangevuld met de zuigkop, schraper, warme kop, koude kop, RF-kop en de SHOOTER.
+                                    </p>
+                                  </div>
+                                </div>
+
                                 {/* Opzetstukken lijst */}
                                 <div className="space-y-3">
+                                  <p className="font-body text-xs font-bold uppercase tracking-wider text-[oklch(0.55_0.06_45)]">
+                                    Stappen &amp; opzetstukken:
+                                  </p>
                                   {/* 1. Zuigkop */}
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
                                     <div className="flex items-start gap-2.5">
@@ -1839,40 +1876,6 @@ export default function Behandelingen() {
                                     >
                                       Uw browser ondersteunt deze video helaas niet.
                                     </video>
-                                  </div>
-                                </div>
-
-                                {/* Overzicht Silver, Gold & Platinum */}
-                                <div className="space-y-2 pt-1">
-                                  <p className="font-body text-xs font-700 uppercase tracking-wider text-[oklch(0.55_0.06_45)]">
-                                    Kies uw behandeling:
-                                  </p>
-
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-0.5">
-                                    <h5 className="font-display text-xs font-700 text-[oklch(0.22_0.04_50)]">
-                                      Silver Behandeling
-                                    </h5>
-                                    <p className="font-body text-xs text-[oklch(0.45_0.04_50)] leading-relaxed">
-                                      De Peeling met Glow behandeling aangevuld met de zuigkop, schraper en warme kop.
-                                    </p>
-                                  </div>
-
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-0.5">
-                                    <h5 className="font-display text-xs font-700 text-[oklch(0.22_0.04_50)]">
-                                      Gold Behandeling
-                                    </h5>
-                                    <p className="font-body text-xs text-[oklch(0.45_0.04_50)] leading-relaxed">
-                                      De Peeling met Glow behandeling aangevuld met de zuigkop, schraper, warme kop en koude kop.
-                                    </p>
-                                  </div>
-
-                                  <div className="bg-[oklch(0.97_0.015_75)] rounded-xl p-3 border border-[oklch(0.88_0.03_50)] space-y-0.5">
-                                    <h5 className="font-display text-xs font-700 text-[oklch(0.22_0.04_50)]">
-                                      Platinum Behandeling
-                                    </h5>
-                                    <p className="font-body text-xs text-[oklch(0.40_0.04_50)] leading-relaxed">
-                                      De Peel-off behandeling aangevuld met de zuigkop, schraper, warme kop, koude kop, RF-kop en de SHOOTER.
-                                    </p>
                                   </div>
                                 </div>
                               </div>
