@@ -346,7 +346,7 @@ export default function Behandelingen() {
                                       Masker aanbrengen
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
-                                      Een gezichtsmasker aanbrengen dat is afgestemd op de huidbehoefte, bijvoorbeeld een hydraterend, kalmerend of zuiverend masker.
+                                      Een crèmemasker aanbrengen dat is afgestemd op de huidbehoefte, bijvoorbeeld een hydraterend, kalmerend of zuiverend masker.
                                     </p>
                                   </div>
 
