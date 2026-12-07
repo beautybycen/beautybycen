@@ -325,7 +325,7 @@ export default function Behandelingen() {
 
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-0.5">
-                                      1. Oppervlaktereiniging
+                                      Oppervlaktereiniging
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
                                       Het verwijderen van make-up, vuil en overtollig talg met een geschikte reinigingsmelk of cleanser.
@@ -334,16 +334,16 @@ export default function Behandelingen() {
 
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-0.5">
-                                      2. Dieptereiniging
+                                      Dieptereiniging
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
-                                      De huid grondiger reinigen met bijvoorbeeld een lichte peeling of scrub om dode huidcellen te verwijderen.
+                                      De huid reinigen met bijvoorbeeld een lichte peeling (3%) of scrub om dode huidcellen te verwijderen en de poriën te zuiveren.
                                     </p>
                                   </div>
 
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-0.5">
-                                      3. Masker aanbrengen
+                                      Masker aanbrengen
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
                                       Een gezichtsmasker aanbrengen dat is afgestemd op de huidbehoefte, bijvoorbeeld een hydraterend, kalmerend of zuiverend masker.
@@ -352,7 +352,7 @@ export default function Behandelingen() {
 
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-0.5">
-                                      4. Dagcrème aanbrengen
+                                      Dagcrème aanbrengen
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
                                       Een geschikte dagcrème aanbrengen om de huid te hydrateren en te verzorgen.
@@ -361,7 +361,7 @@ export default function Behandelingen() {
 
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-0.5">
-                                      5. SPF aanbrengen
+                                      SPF aanbrengen
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
                                       De behandeling afsluiten met zonnebescherming om de huid te beschermen tegen schadelijke UV-straling.
