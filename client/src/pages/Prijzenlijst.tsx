@@ -2,10 +2,10 @@
  * Prijzenlijst Page — Beauty By Cen
  * Design: Soft Organic Luxury
  */
-import { useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ChevronDown, Gift } from "lucide-react";
 
 function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -77,6 +77,8 @@ const priceCategories = [
 ];
 
 export default function Prijzenlijst() {
+  const [giftcardOpen, setGiftcardOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-[oklch(0.97_0.015_75)]">
       <Navigation />
@@ -143,6 +145,66 @@ export default function Prijzenlijst() {
                 </div>
               </FadeUp>
             ))}
+
+            {/* Giftkaarten */}
+            <FadeUp delay={priceCategories.length * 80}>
+              <div>
+                <div className="flex items-center gap-4 mb-6">
+                  <h2 className="font-display text-3xl font-400 text-[oklch(0.22_0.04_50)] whitespace-nowrap">
+                    Giftkaarten
+                  </h2>
+                  <div className="flex-1 hairline" />
+                </div>
+                <div className={`bg-white rounded-2xl shadow-sm border border-[oklch(0.92_0.018_75)] p-7 transition-all duration-300 ${giftcardOpen ? "ring-2 ring-[oklch(0.62_0.09_50)]/30" : ""}`}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-2.5 max-w-3xl">
+                      <h3 className="font-display text-xl font-600 text-[oklch(0.22_0.04_50)] leading-snug">
+                        Verwen je familie of vrienden met de perfecte cadeaubon
+                      </h3>
+                      <p className="font-body text-sm text-[oklch(0.48_0.04_50)] leading-relaxed">
+                        Op zoek naar een bijzonder en persoonlijk cadeau? Met de <strong className="font-bold text-[oklch(0.22_0.04_50)]">Beauty by Cen Giftcard</strong> geef je een heerlijk moment van pure ontspanning en professionele huidverzorging cadeau. Je kunt de kaart naar wens opwaarderen met elk gewenst bedrag óf er iedere behandeling naar keuze op laten plaatsen — van een verfrissende basisbehandeling tot een luxe hydrodermabrasie of Coldplasma-sessie. De ontvanger kiest zelf het ideale verwenmoment!
+                      </p>
+                    </div>
+                    <span className="hidden sm:inline-flex items-center gap-1.5 font-body text-xs font-600 text-[oklch(0.62_0.09_50)] bg-[oklch(0.92_0.022_75)] px-3 py-1.5 rounded-full whitespace-nowrap shrink-0">
+                      <Gift size={14} />
+                      Op maat
+                    </span>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[oklch(0.94_0.015_75)]">
+                    <button
+                      type="button"
+                      onClick={() => setGiftcardOpen(!giftcardOpen)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full font-body text-xs font-600 tracking-wide transition-all duration-300 group cursor-pointer ${
+                        giftcardOpen
+                          ? "bg-[oklch(0.62_0.09_50)] text-white"
+                          : "bg-[oklch(0.95_0.02_75)] text-[oklch(0.35_0.04_50)] hover:bg-[oklch(0.62_0.09_50)] hover:text-white"
+                      }`}
+                      aria-expanded={giftcardOpen}
+                    >
+                      <Gift size={14} className={giftcardOpen ? "text-white" : "text-[oklch(0.62_0.09_50)] group-hover:text-white"} />
+                      <span>{giftcardOpen ? "Giftkaart verbergen" : "Bekijk de giftkaart"}</span>
+                      <ChevronDown size={14} className={`transition-transform duration-300 ${giftcardOpen ? "rotate-180" : ""}`} />
+                    </button>
+
+                    {giftcardOpen && (
+                      <div className="mt-5 pt-5 border-t border-[oklch(0.92_0.018_75)] animate-in fade-in slide-in-from-top-2 duration-300">
+                        <div className="max-w-xl rounded-2xl overflow-hidden border border-[oklch(0.90_0.02_75)] shadow-sm bg-[oklch(0.985_0.008_75)]">
+                          <img
+                            src="/images/giftcard.jpg"
+                            alt="Beauty by Cen Gift Card"
+                            className="w-full h-auto block"
+                          />
+                          <p className="font-body text-xs text-[oklch(0.45_0.04_50)] text-center py-3 px-4">
+                            Verkrijgbaar in de salon — vrij op te waarderen of te voorzien van elke gewenste behandeling.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </FadeUp>
           </div>
 
           {/* CTA */}
