@@ -572,7 +572,7 @@ export default function Behandelingen() {
                                       Diepte Reiniging &amp; Peeling (8%) of lysing
                                     </h5>
                                     <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
-                                      Peeling van 8% of lysing &amp; stomen met de vapozone: verwijdert dode huidcellen en laat de huid fris en glad aanvoelen. Reinigt de poriën <strong className="font-bold text-[oklch(0.22_0.04_50)]">intensief</strong> en zuivert de huid dieper.
+                                      Peeling van 8% of lysing &amp; stomen met de vapozone: verwijdert dode huidcellen en laat de huid fris en glad aanvoelen. Reinigt de poriën en zuivert de huid dieper. <strong className="font-bold text-[oklch(0.22_0.04_50)]">Intensief</strong> onzuiverheden verwijderen.
                                     </p>
                                   </div>
 
