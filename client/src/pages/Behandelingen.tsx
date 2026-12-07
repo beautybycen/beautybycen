@@ -1722,56 +1722,124 @@ export default function Behandelingen() {
                                 </p>
 
                                 {/* Opzetstukken lijst */}
-                                <div className="space-y-2">
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] flex items-start gap-2.5">
-                                    <span className="text-base shrink-0">❄️</span>
-                                    <div>
-                                      <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Koude kop</h5>
-                                      <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om de huid te kalmeren en te verkoelen.</p>
+                                <div className="space-y-3">
+                                  {/* 1. Zuigkop */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
+                                    <div className="flex items-start gap-2.5">
+                                      <span className="text-base shrink-0">💧</span>
+                                      <div>
+                                        <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Zuigkop</h5>
+                                        <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Reinigt de poriën diep, verwijdert dieperliggend talg en helpt grove poriën zichtbaar te verfijnen.</p>
+                                      </div>
+                                    </div>
+                                    <div className="rounded-lg overflow-hidden border border-[oklch(0.92_0.018_75)]">
+                                      <img
+                                        src="/images/hydro-zuigkop.jpg"
+                                        alt="Hydrodermabrasie Zuigkop"
+                                        loading="lazy"
+                                        className="w-full h-auto block"
+                                      />
                                     </div>
                                   </div>
 
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] flex items-start gap-2.5">
-                                    <span className="text-base shrink-0">✨</span>
-                                    <div>
-                                      <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Schraper</h5>
-                                      <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om dode huidcellen en onzuiverheden effectief te verwijderen.</p>
+                                  {/* 2. Schraper */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
+                                    <div className="flex items-start gap-2.5">
+                                      <span className="text-base shrink-0">✨</span>
+                                      <div>
+                                        <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Schraper</h5>
+                                        <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om dode huidcellen en onzuiverheden effectief te verwijderen.</p>
+                                      </div>
+                                    </div>
+                                    <div className="rounded-lg overflow-hidden border border-[oklch(0.92_0.018_75)]">
+                                      <img
+                                        src="/images/hydro-schraper.jpg"
+                                        alt="Hydrodermabrasie Schraper"
+                                        loading="lazy"
+                                        className="w-full h-auto block"
+                                      />
                                     </div>
                                   </div>
 
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] flex items-start gap-2.5">
-                                    <span className="text-base shrink-0">⚡</span>
-                                    <div>
-                                      <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">RF-kop</h5>
-                                      <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Radiofrequentie voor intensieve huidversteviging en stimulatie.</p>
+                                  {/* 3. Warme kop */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
+                                    <div className="flex items-start gap-2.5">
+                                      <span className="text-base shrink-0">🔥</span>
+                                      <div>
+                                        <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Warme kop</h5>
+                                        <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om de doorbloeding optimaal te stimuleren.</p>
+                                      </div>
+                                    </div>
+                                    <div className="rounded-lg overflow-hidden border border-[oklch(0.92_0.018_75)]">
+                                      <img
+                                        src="/images/hydro-warme-kop.jpg"
+                                        alt="Hydrodermabrasie Warme kop"
+                                        loading="lazy"
+                                        className="w-full h-auto block"
+                                      />
                                     </div>
                                   </div>
 
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] flex items-start gap-2.5">
-                                    <span className="text-base shrink-0">🔥</span>
-                                    <div>
-                                      <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Warme kop</h5>
-                                      <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om de doorbloeding optimaal te stimuleren.</p>
+                                  {/* 4. Koude kop */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
+                                    <div className="flex items-start gap-2.5">
+                                      <span className="text-base shrink-0">❄️</span>
+                                      <div>
+                                        <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Koude kop</h5>
+                                        <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Om de huid te kalmeren en te verkoelen.</p>
+                                      </div>
+                                    </div>
+                                    <div className="rounded-lg overflow-hidden border border-[oklch(0.92_0.018_75)]">
+                                      <img
+                                        src="/images/hydro-koude-kop.jpg"
+                                        alt="Hydrodermabrasie Koude kop"
+                                        loading="lazy"
+                                        className="w-full h-auto block"
+                                      />
                                     </div>
                                   </div>
 
-                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] flex items-start gap-2.5">
-                                    <span className="text-base shrink-0">💧</span>
-                                    <div>
-                                      <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">Zuigkop</h5>
-                                      <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Reinigt de poriën diep, verwijdert dieperliggend talg en helpt grove poriën zichtbaar te verfijnen.</p>
+                                  {/* 5. RF-kop */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-2.5">
+                                    <div className="flex items-start gap-2.5">
+                                      <span className="text-base shrink-0">⚡</span>
+                                      <div>
+                                        <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">RF-kop</h5>
+                                        <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">Radiofrequentie voor intensieve huidversteviging en stimulatie.</p>
+                                      </div>
+                                    </div>
+                                    <div className="rounded-lg overflow-hidden border border-[oklch(0.92_0.018_75)]">
+                                      <img
+                                        src="/images/hydro-rf-kop.jpg"
+                                        alt="Hydrodermabrasie RF-kop"
+                                        loading="lazy"
+                                        className="w-full h-auto block"
+                                      />
                                     </div>
                                   </div>
                                 </div>
 
-                                {/* Afsluiting SHOOTER */}
-                                <div className="bg-[oklch(0.96_0.025_50)] rounded-xl p-3.5 border border-[oklch(0.85_0.05_50)] space-y-1">
-                                  <h5 className="font-display text-xs font-700 text-[oklch(0.25_0.05_50)] uppercase tracking-wider">
-                                    Afsluiting met de SHOOTER
-                                  </h5>
-                                  <p className="font-body text-xs text-[oklch(0.35_0.04_50)] leading-relaxed">
-                                    Als afsluiting gebruiken we de <span className="font-700 text-[oklch(0.22_0.04_50)]">SHOOTER</span>, die met gecontroleerde luchtdruk actieve serums diep in de huid insluist voor een intens gevoede, frisse en stralende huid die perfect aansluit op uw persoonlijke huidbehoeften.
-                                  </p>
+                                {/* 6. Afsluiting SHOOTER */}
+                                <div className="bg-[oklch(0.96_0.025_50)] rounded-xl p-3.5 border border-[oklch(0.85_0.05_50)] space-y-2.5">
+                                  <div className="space-y-1">
+                                    <h5 className="font-display text-xs font-700 text-[oklch(0.25_0.05_50)] uppercase tracking-wider">
+                                      Afsluiting met de SHOOTER
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.35_0.04_50)] leading-relaxed">
+                                      Als afsluiting gebruiken we de <span className="font-700 text-[oklch(0.22_0.04_50)]">SHOOTER</span>, die met gecontroleerde luchtdruk actieve serums diep in de huid insluist voor een intens gevoede, frisse en stralende huid die perfect aansluit op uw persoonlijke huidbehoeften.
+                                    </p>
+                                  </div>
+                                  <div className="rounded-lg overflow-hidden border border-[oklch(0.85_0.05_50)] bg-black/5 flex justify-center">
+                                    <video
+                                      controls
+                                      playsInline
+                                      preload="metadata"
+                                      className="w-full max-h-[380px] object-contain rounded-lg bg-black"
+                                      src="/videos/shooter-serum.mp4"
+                                    >
+                                      Uw browser ondersteunt deze video helaas niet.
+                                    </video>
+                                  </div>
                                 </div>
                               </div>
                             )}
