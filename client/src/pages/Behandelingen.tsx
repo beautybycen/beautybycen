@@ -472,6 +472,16 @@ export default function Behandelingen() {
                                     </p>
                                   </div>
 
+                                  {/* Extra Masker: 24K Luxury Face Mask */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      Extra Masker: 24K Luxury Face Mask
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Helpt de huid te hydrateren, te verzachten en een prachtige glow te geven.
+                                    </p>
+                                  </div>
+
                                   {/* Vitamine serum */}
                                   <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
                                     <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
@@ -501,6 +511,18 @@ export default function Behandelingen() {
                                       De behandeling wordt altijd afgesloten met zonnebrand om de huid te beschermen tegen UV-straling.
                                     </p>
                                   </div>
+                                </div>
+
+                                {/* Afbeelding Extra Masker */}
+                                <div className="rounded-xl overflow-hidden border border-[oklch(0.92_0.018_75)] bg-[oklch(0.985_0.008_75)]">
+                                  <img
+                                    src="/images/24k-luxury-face-mask.jpg"
+                                    alt="24K Luxury Face Mask"
+                                    className="w-full h-auto block"
+                                  />
+                                  <p className="font-body text-[11px] font-600 text-[oklch(0.38_0.04_50)] text-center py-2 px-3">
+                                    24K Luxury Face Mask
+                                  </p>
                                 </div>
                               </div>
                             )}
