@@ -28,6 +28,7 @@ const treatments = [
     category: "Basisbehandelingen",
     items: [
       { name: "Basisbehandeling", desc: "Grondige reiniging, peeling en hydratatie voor een stralende huid.", duration: "60 min" },
+      { name: "Peeling met Glow", desc: "Met 1x serum naar behoefte en extra masker.", duration: "60 min" },
       { name: "Diepte Reiniging (onzuiverheden verwijderen)", desc: "Intensieve behandeling voor verstopte poriën en onzuiverheden.", duration: "75 min" },
       { name: "Hydraterende Behandeling", desc: "Intensieve vochtinbreng voor een droge of gedehydrateerde huid.", duration: "60 min" },
       { name: "Jelly Masker", desc: "Afgestemd op de behoeften van uw huid. Een verzorgend jellymasker afgestemd op uw persoonlijke huidtype en huidconditie.", duration: "60 min" },
@@ -168,6 +169,7 @@ const jellyMasks = [
 
 export default function Behandelingen() {
   const [basisOpen, setBasisOpen] = useState(false);
+  const [peelingGlowOpen, setPeelingGlowOpen] = useState(false);
   const [jellyOpen, setJellyOpen] = useState(false);
   const [acneOpen, setAcneOpen] = useState(false);
   const [peelOffOpen, setPeelOffOpen] = useState(false);
@@ -258,6 +260,7 @@ export default function Behandelingen() {
                         }
                         className={`scroll-mt-28 bg-white rounded-2xl p-6 shadow-sm border border-[oklch(0.92_0.018_75)] hover:shadow-md transition-all duration-300 ${
                           (item.name === "Basisbehandeling" && basisOpen) ||
+                          (item.name === "Peeling met Glow" && peelingGlowOpen) ||
                           (item.name === "Jelly Masker" && jellyOpen) ||
                           (item.name === "Acne Behandeling" && acneOpen) ||
                           (item.name === "Peel-off Masker" && peelOffOpen) ||
@@ -406,6 +409,98 @@ export default function Behandelingen() {
                                   <p className="font-body text-xs text-[oklch(0.35_0.04_50)] leading-relaxed">
                                     Bij een basisbehandeling ligt de nadruk op het reinigen, verzorgen en hydrateren van de huid. Bij een uitgebreide gezichtsbehandeling kunnen aanvullende technieken worden toegepast, zoals geavanceerde apparatuur, intensieve peelings, speciale huidverbeterende behandelingen en 2 maskers.
                                   </p>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Uitleg button for Peeling met Glow */}
+                        {item.name === "Peeling met Glow" && (
+                          <div className="mt-4 pt-3 border-t border-[oklch(0.94_0.015_75)]">
+                            <button
+                              type="button"
+                              onClick={() => setPeelingGlowOpen(!peelingGlowOpen)}
+                              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-body text-xs font-600 tracking-wide transition-all duration-300 bg-[oklch(0.95_0.02_75)] text-[oklch(0.35_0.04_50)] hover:bg-[oklch(0.62_0.09_50)] hover:text-white group"
+                              aria-expanded={peelingGlowOpen}
+                            >
+                              <Sparkles size={13} className={peelingGlowOpen ? "text-white" : "text-[oklch(0.62_0.09_50)]"} />
+                              <span>{peelingGlowOpen ? "Uitleg sluiten" : "Uitleg"}</span>
+                              <ChevronDown size={14} className={`transition-transform duration-300 ${peelingGlowOpen ? "rotate-180" : ""}`} />
+                            </button>
+
+                            {/* Fold-out explanation of Peeling met Glow */}
+                            {peelingGlowOpen && (
+                              <div className="mt-4 pt-4 border-t border-[oklch(0.92_0.018_75)] space-y-3 text-left animate-in fade-in slide-in-from-top-2 duration-300">
+                                <div>
+                                  <span className="font-body text-[10px] font-700 tracking-wider uppercase text-[oklch(0.62_0.09_50)] mb-1 block">
+                                    Behandelstappen
+                                  </span>
+                                  <h4 className="font-display text-base font-600 text-[oklch(0.22_0.04_50)] leading-snug">
+                                    Inhoud van de behandeling
+                                  </h4>
+                                </div>
+
+                                <div className="space-y-2">
+                                  {/* Oppervlakte reinigen */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      Oppervlakte reinigen
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Verwijdert make-up, talg en oppervlakkige onzuiverheden.
+                                    </p>
+                                  </div>
+
+                                  {/* Reinigen & Peeling */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)] space-y-1">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)]">
+                                      Reinigen &amp; Peeling (8%) of lysing
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Peeling van 8% of lysing &amp; stomen met de vapozone: verwijdert dode huidcellen en laat de huid fris en glad aanvoelen. Reinigt de poriën en zuivert de huid.
+                                    </p>
+                                  </div>
+
+                                  {/* Masker */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      Masker naar behoefte van de huid
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Een verzorgend masker afgestemd op de actuele conditie en behoeften van de huid (bijv. zuiverend, kalmerend of hydraterend).
+                                    </p>
+                                  </div>
+
+                                  {/* Vitamine serum */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      Vitamine serum
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Een voedend en herstellend serum dat de huid een gezonde glow geeft.
+                                    </p>
+                                  </div>
+
+                                  {/* Voedende crème */}
+                                  <div className="bg-[oklch(0.985_0.008_75)] rounded-xl p-3 border border-[oklch(0.92_0.018_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      Voedende crème (op huidbehoefte)
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.48_0.04_50)] leading-relaxed">
+                                      Een verzorgende crème die wordt afgestemd op wat de huid op dat moment nodig heeft (bijv. hydratatie, kalmering of herstel).
+                                    </p>
+                                  </div>
+
+                                  {/* SPF */}
+                                  <div className="bg-[oklch(0.97_0.015_75)] rounded-xl p-3 border border-[oklch(0.90_0.02_75)]">
+                                    <h5 className="font-display text-xs font-600 text-[oklch(0.22_0.04_50)] mb-1">
+                                      SPF (zonbescherming)
+                                    </h5>
+                                    <p className="font-body text-xs text-[oklch(0.45_0.04_50)] leading-relaxed">
+                                      De behandeling wordt altijd afgesloten met zonnebrand om de huid te beschermen tegen UV-straling.
+                                    </p>
+                                  </div>
                                 </div>
                               </div>
                             )}
