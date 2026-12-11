@@ -5,7 +5,7 @@
 import { useState, useEffect, useRef } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ChevronRight, ChevronDown, Sparkles } from "lucide-react";
+import { ChevronRight, ChevronDown, Sparkles, X, Maximize2, Play } from "lucide-react";
 
 function FadeUp({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -172,6 +172,12 @@ export default function Behandelingen() {
   const [peelingGlowOpen, setPeelingGlowOpen] = useState(false);
   const [jellyOpen, setJellyOpen] = useState(false);
   const [acneOpen, setAcneOpen] = useState(false);
+  const [acneResultaatOpen, setAcneResultaatOpen] = useState(false);
+  const [lightboxMedia, setLightboxMedia] = useState<{
+    type: "image" | "video";
+    src: string;
+    title: string;
+  } | null>(null);
   const [peelOffOpen, setPeelOffOpen] = useState(false);
   const [diepeReinigingOpen, setDiepeReinigingOpen] = useState(false);
   const [antiAgingOpen, setAntiAgingOpen] = useState(false);
@@ -201,6 +207,20 @@ export default function Behandelingen() {
       return () => clearTimeout(timer);
     }
   }, []);
+
+  useEffect(() => {
+    if (!lightboxMedia) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxMedia(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [lightboxMedia]);
 
   return (
     <div className="min-h-screen bg-[oklch(0.97_0.015_75)]">
@@ -1119,6 +1139,95 @@ export default function Behandelingen() {
                                   <span className="text-[oklch(0.62_0.09_50)] font-bold shrink-0">✓</span>
                                   <span>Advies voor de juiste huidverzorging en meer…</span>
                                 </div>
+
+                                {/* Resultaat button for Acne Behandeling */}
+                                <div className="pt-2 border-t border-[oklch(0.92_0.015_75)]">
+                                  <button
+                                    type="button"
+                                    onClick={() => setAcneResultaatOpen(!acneResultaatOpen)}
+                                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-body text-xs font-600 tracking-wide transition-all duration-300 group cursor-pointer ${
+                                      acneResultaatOpen
+                                        ? "bg-[oklch(0.62_0.09_50)] text-white"
+                                        : "bg-[oklch(0.94_0.02_75)] text-[oklch(0.35_0.04_50)] hover:bg-[oklch(0.62_0.09_50)] hover:text-white"
+                                    }`}
+                                    aria-expanded={acneResultaatOpen}
+                                  >
+                                    <Sparkles size={12} className={acneResultaatOpen ? "text-white" : "text-[oklch(0.62_0.09_50)] group-hover:text-white"} />
+                                    <span>{acneResultaatOpen ? "Resultaat sluiten" : "Resultaat"}</span>
+                                    <ChevronDown size={13} className={`transition-transform duration-300 ${acneResultaatOpen ? "rotate-180" : ""}`} />
+                                  </button>
+
+                                  {acneResultaatOpen && (
+                                    <div className="mt-3 space-y-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                                      <p className="font-body text-[11px] text-[oklch(0.52_0.04_50)]">
+                                        Klik op de foto of video om deze groot te bekijken.
+                                      </p>
+
+                                      {/* Before & After photo — click to open popup */}
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setLightboxMedia({
+                                            type: "image",
+                                            src: "/images/acne-resultaat.jpg",
+                                            title: "Before & After — Acne Behandeling",
+                                          })
+                                        }
+                                        className="w-full text-left group relative rounded-xl overflow-hidden border border-[oklch(0.90_0.02_75)] bg-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-[oklch(0.62_0.09_50)]"
+                                      >
+                                        <div className="relative">
+                                          <img
+                                            src="/images/acne-resultaat.jpg"
+                                            alt="Before & After resultaat Acne Behandeling"
+                                            className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
+                                          />
+                                          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 text-white font-body text-[11px] font-600 backdrop-blur-sm">
+                                            <Maximize2 size={11} />
+                                            <span>Vergroot</span>
+                                          </span>
+                                        </div>
+                                        <p className="font-body text-[11px] font-600 text-[oklch(0.42_0.04_50)] text-center py-2 px-3">
+                                          Before &amp; After foto — klik om te vergroten
+                                        </p>
+                                      </button>
+
+                                      {/* Video preview — click to open popup */}
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setLightboxMedia({
+                                            type: "video",
+                                            src: "/videos/acne-resultaat.mp4",
+                                            title: "Resultaat video — Acne Behandeling",
+                                          })
+                                        }
+                                        className="w-full text-left group relative rounded-xl overflow-hidden border border-[oklch(0.90_0.02_75)] bg-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-[oklch(0.62_0.09_50)]"
+                                      >
+                                        <div className="relative flex items-center justify-center bg-black">
+                                          <video
+                                            muted
+                                            playsInline
+                                            preload="metadata"
+                                            className="w-full max-h-[240px] object-contain opacity-85 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                                            src="/videos/acne-resultaat.mp4#t=0.5"
+                                          />
+                                          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/25 group-hover:bg-black/15 transition-colors duration-300">
+                                            <span className="w-12 h-12 rounded-full bg-[oklch(0.62_0.09_50)] text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                                              <Play size={20} className="ml-0.5 fill-current" />
+                                            </span>
+                                            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/70 text-white font-body text-[11px] font-600 backdrop-blur-sm">
+                                              <Maximize2 size={11} />
+                                              <span>Bekijk video groot</span>
+                                            </span>
+                                          </div>
+                                        </div>
+                                        <p className="font-body text-[11px] font-600 text-[oklch(0.42_0.04_50)] bg-white text-center py-2 px-3">
+                                          Resultaat video — klik om af te spelen in groot scherm
+                                        </p>
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
                               </div>
                             )}
                           </div>
@@ -1701,16 +1810,32 @@ export default function Behandelingen() {
                                       </button>
 
                                       {coldplasmaBaardResultaatOpen && (
-                                        <div className="mt-3 rounded-lg overflow-hidden border border-[oklch(0.90_0.02_75)] bg-white animate-in fade-in slide-in-from-top-2 duration-300">
-                                          <img
-                                            src="/images/coldplasma-baard-resultaat.jpg"
-                                            alt="Before & After resultaat Coldplasma baardgroei"
-                                            className="w-full h-auto block"
-                                          />
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setLightboxMedia({
+                                              type: "image",
+                                              src: "/images/coldplasma-baard-resultaat.jpg",
+                                              title: "Before & After — Coldplasma baardbehandeling",
+                                            })
+                                          }
+                                          className="mt-3 w-full text-left group relative rounded-lg overflow-hidden border border-[oklch(0.90_0.02_75)] bg-white animate-in fade-in slide-in-from-top-2 duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[oklch(0.62_0.09_50)]"
+                                        >
+                                          <div className="relative">
+                                            <img
+                                              src="/images/coldplasma-baard-resultaat.jpg"
+                                              alt="Before & After resultaat Coldplasma baardgroei"
+                                              className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
+                                            />
+                                            <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 text-white font-body text-[11px] font-600 backdrop-blur-sm">
+                                              <Maximize2 size={11} />
+                                              <span>Vergroot</span>
+                                            </span>
+                                          </div>
                                           <p className="font-body text-[11px] font-600 text-[oklch(0.42_0.04_50)] text-center py-2 px-3">
-                                            Before &amp; After — Coldplasma baardbehandeling
+                                            Before &amp; After — klik om te vergroten
                                           </p>
-                                        </div>
+                                        </button>
                                       )}
                                     </div>
                                   </div>
@@ -2013,6 +2138,57 @@ export default function Behandelingen() {
       </section>
 
       <Footer />
+
+      {/* Popup Lightbox Modal for large image / video preview */}
+      {lightboxMedia && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200"
+          onClick={() => setLightboxMedia(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxMedia.title}
+        >
+          <div
+            className="relative w-full max-w-4xl flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-full flex items-center justify-between gap-4 text-white">
+              <p className="font-display text-base sm:text-lg font-500 truncate">
+                {lightboxMedia.title}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLightboxMedia(null)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-body text-xs font-600 transition-colors cursor-pointer shrink-0"
+                aria-label="Sluiten"
+              >
+                <X size={16} />
+                <span>Sluiten</span>
+              </button>
+            </div>
+
+            <div className="w-full flex items-center justify-center rounded-2xl overflow-hidden bg-black/60 border border-white/15 shadow-2xl">
+              {lightboxMedia.type === "image" ? (
+                <img
+                  src={lightboxMedia.src}
+                  alt={lightboxMedia.title}
+                  className="max-w-full max-h-[80vh] w-auto h-auto object-contain block"
+                />
+              ) : (
+                <video
+                  src={lightboxMedia.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-w-full max-h-[80vh] w-auto h-auto object-contain bg-black"
+                >
+                  Uw browser ondersteunt deze video helaas niet.
+                </video>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
